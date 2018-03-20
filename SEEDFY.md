@@ -93,14 +93,17 @@ If you are developing one implementation make some tests with:
 
     SEEDFY = "00000A0510F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0"
     PASSWORD = "myamazingpasswordthatisverygoodenough"
+
     EXPECTSEED = "15AC010515107C4AD61E4527CD8E43A9F6B4BD4FA6F1536361F3DA686B0A88BC"
-    
+    //-----
     SEEDFY = "00000A0510F0F0F0F0F0F0F0F0F0F0"
     PASSWORD = ""myamazingpasswordthatisverygoodenough"
-    EXPECTSEED = {ERROR} // SEEED is too short
 
+    EXPECTSEED = {ERROR} // SEEED is too short
+    //-----
     SEEDFY = "00000A0510F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0"
     PASSWORD = "abc"
+
     EXPECTSEED = "{ERROR}" // PASSWORD is too short
 
 ***
@@ -118,7 +121,15 @@ The COINSEED is generate using the Blake2X, instead of the Blake2b. The COINSEED
 #### Derivation:
 The identifier itself is one uint32 in Little-Endian. The creation of the SEEDCOIN requeres the SEED, created in already the previous topic. 
 
-   COINSEED = Blake2X(size = SIZE, key = SEED, message = IDENTIIER)
+    COINSEED = Blake2X(size = SIZE, key = SEED, message = IDENTIIER)
+
+#### Testing:
+
+    SEED = "15AC010515107C4AD61E4527CD8E43A9F6B4BD4FA6F1536361F3DA686B0A88BC"
+    SIZE = "32"
+    COIN = "01000000"
+
+    EXPECTEDCOINSEED = "171B41B89B92790BDFB302273BC43277A302D1F9D31AF09F967AFE9CDFC524CF"
 
 ***
 
