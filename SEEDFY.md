@@ -1,5 +1,9 @@
 The SEEDFY is very similar to one common SEED, which you probably have one noted in some place.  The SEEDFY, unlike the common SEED, doesn’t guarantees immediately access to your funds. It’s have one new secure goal, which if someone stole your SEEDFY him can’t access your funds without the correct password, choose by the user. The SEEDFY needs only 6 bytes more than common SEED, the space used is closely the same.
 
+At one high level description the SEEDFY can be considered as one SALT for the Argon2id, the KDF algorithm. Though, the SEEDFY also keeps the computation cost used in the KDF, like the how much memory used, the number of threads and so on.
+
+But, the SEEDFY isn’t consumed directly, since we have one Blake2 Keyed Hashing before, this hashing creates the real SALT used in the KDF. This step makes possible to have multiples keys together, it can be used for some sort of 2FA.
+
 #### Goals:
 
 The main goal of the SEEDFY are described above.
@@ -19,17 +23,9 @@ The main goal of the SEEDFY are described above.
 
 #### Flaws and Cons:
 
-Due to the construction of the SEEDFY, one honest user can type one wrong password, consequently that user gets one completely distinct key. The user have no clue if the password is correct or not. This problem should be mitigated in the version 2, at a cost of more bytes to store.
+Due to the construction of the SEEDFY, one honest user can type one wrong password, consequently that user gets one completely distinct key. The user have no clue if the password is correct or not, only if him remember the address itself. This problem should be mitigated in the version 2, at a cost of more bytes to store.
 
-**If the user lost your password, or even lost the SEEDFY itself, the funds can’t be recovered by any other means.**
-
-***
-
-# Description 
-
-At one high level description the SEEDFY can be considered as one SALT for the Argon2id, the KDF algorithm. Though, the SEEDFY also keeps the computation cost used in the KDF, like the how much memory used, the number of threads and so on.
-
-But, the SEEDFY isn’t consumed directly, since we have one Blake2 Keyed Hashing before, this hashing makes the real SALT used in the KDF. This step is need to make possible to have multiples keys together, it can be used for some sort of 2FA.
+**If the user lost the password, or even lost the SEEDFY itself (or any additional keys), the funds can’t be recovered by any other means, maybe only by an expensive exaustive-search.**
 
 ***
 
