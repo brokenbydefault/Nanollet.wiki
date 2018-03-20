@@ -6,7 +6,7 @@ But, the SEEDFY isn’t consumed directly, since we have one Blake2 Keyed Hashin
 
 #### Goals:
 
-The main goal of the SEEDFY are described above.
+The main goal of the SEEDFY are described below.
 
 - **Create random keys:**
 
