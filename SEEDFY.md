@@ -15,7 +15,7 @@ The main goal of the SEEDFY are described below.
 - **No unauthorized user, that know the SEEDFY, can gain access to the funds:**
 
    The SEEDFY shouldn’t be one key itself, the SEEDFY should be one random-looking value with cost parameters that will be combined with one password in order to create the SEED.
-	 The SEEDY should have higher computational cost for each attempt, that’s will make one exhaustive-search, against the non-random user supplied-input, more expensive.
+   The SEEDY should have higher computational cost for each attempt, that’s will make one exhaustive-search, against the non-random user supplied-input, more expensive at level to be negligible chance of success. 
 
 - **No malicious processes can gain the information about the SEEDFY:**
 
