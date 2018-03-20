@@ -4,41 +4,48 @@ The SEEDFY is very similar to one common SEED, which you probably have one noted
 
 The main goal of the SEEDFY are described above.
 
-- Creates one random key:
+- **Create random keys:**
+
    The SEEDFY should result in one random-looking data, which can’t be distinguishable from one true random data and can’t be predictable by adversary.
 
-- Prevent SEEDFY from offering access to the wallet immediately:
+- **No unauthorized user, that know the SEEDFY, can gain access to the funds:**
+
    The SEEDFY shouldn’t be one key itself, the SEEDFY should be one random-looking value with cost parameters that will be combined with one password in order to create the SEED.
 	 The SEEDY should have higher computational cost for each attempt, that’s will make one exhaustive-search, against the non-random user supplied-input, more expensive.
 
-- Prevent other processes to get information about the SEEDFY:
-   The SEEDFY should have marginally defense against side-channel attacks, avoid lookup-tables and branches with the secret-data.
+- **No malicious processes can gain the information about the SEEDFY:**
+
+   The SEEDFY should have marginally defense against side-channel attacks, avoid lookup-tables and branches with the secret-data. If one software have unrestricted access to the all memory it can not be protected.
 
 #### Flaws and Cons:
 
 Due to the construction of the SEEDFY, one honest user can type one wrong password, consequently that user gets one completely distinct key. The user have no clue if the password is correct or not. This problem should be mitigated in the version 2, at a cost of more bytes to store.
 
-If the user lost your password, or even lost the SEEDFY itself, the funds can’t be recovered by any other means.
+**If the user lost your password, or even lost the SEEDFY itself, the funds can’t be recovered by any other means.**
+
+
 
 # Construction:
 
 The construction of the SEEDFY is spliced into fourphases, which leads us into:
 
-- SEEDFY
+1. SEEDFY
 
-   The SEEDFY is the cost parameters and the salt, which will be consumed by the KDF.
+    The SEEDFY is the cost parameters and the salt, which will be consumed by the KDF.
 
-- SEED
+1. SEED
 
-   The SEED is the result of the KDF, it’s the result of the derivation with the Password and SEEDFY.
+    The SEED is the result of the KDF, it’s the result of the derivation with the Password and SEEDFY.
 
-- COINSEED
+1. COINSEED
 
    The COINSEED is the result of the derivation of two values, the SEED and the COIN, which is the uint32 number of the currency (i.e. NANO = 1).
 
-- SK
+1. SK
 
    The SK is the private-key used in Nano, or in any other currency compatible. The private-key allow the user to have access to the funds, also creates the public-key and address associated with.
+
+***
 
 ### SEEDFY:
 
@@ -88,6 +95,9 @@ If you are developing one implementation make some tests with:
     PASSWORD = ""myamazingpasswordthatisverygoodenough"
     EXPECTSEED = {ERROR} // Too short
 
+
+***
+
 ### COINSEED:
 
 The COINSEED is generate using the Blake2X, instead of the Blake2b. The COINSEED need two inputs, the secret-key and also the public-identifier of the coin, listed below.
@@ -102,6 +112,8 @@ The COINSEED is generate using the Blake2X, instead of the Blake2b. The COINSEED
 The identifier itself is one uint32 in Little-Endian. The creation of the SEEDCOIN requeres the SEED, created in already the previous topic. 
 
    COINSEED = Blake2X(size = SIZE, key = SEED, message = IDENTIIER)
+
+***
 
 ### ADDRESS:
 
