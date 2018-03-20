@@ -1,5 +1,5 @@
 - **Installation**
-   - [How to build](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
+   - [Building](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
 - **Features**
    - **Internal**
       - [SEEDFY](https://github.com/BrokenByDefault/Nanollet/wiki/SEEDFY)
