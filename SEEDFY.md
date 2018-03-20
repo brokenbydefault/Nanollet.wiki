@@ -23,7 +23,15 @@ Due to the construction of the SEEDFY, one honest user can type one wrong passwo
 
 **If the user lost your password, or even lost the SEEDFY itself, the funds can’t be recovered by any other means.**
 
+***
 
+# Description 
+
+At one high level description the SEEDFY can be considered as one SALT for the Argon2id, the KDF algorithm. Though, the SEEDFY also keeps the computation cost used in the KDF, like the how much memory used, the number of threads and so on.
+
+But, the SEEDFY isn’t consumed directly, since we have one Blake2 Keyed Hashing before, this hashing makes the real SALT used in the KDF. This step is need to make possible to have multiples keys together, it can be used for some sort of 2FA.
+
+***
 
 # Construction:
 
@@ -93,8 +101,11 @@ If you are developing one implementation make some tests with:
     
     SEEDFY = "00000A0510F0F0F0F0F0F0F0F0F0F0"
     PASSWORD = ""myamazingpasswordthatisverygoodenough"
-    EXPECTSEED = {ERROR} // Too short
+    EXPECTSEED = {ERROR} // SEEED is too short
 
+    SEEDFY = "00000A0510F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0F0"
+    PASSWORD = "abc"
+    EXPECTSEED = "{ERROR}" // PASSWORD is too short
 
 ***
 
