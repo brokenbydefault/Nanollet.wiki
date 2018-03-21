@@ -87,6 +87,8 @@ After the computation of the salt, and the extraction of the parameters, we need
 
     SEED = ARGON2id(password = ?,  salt = SALT, ttime = TIME, memory = MEMORY, thead = THEAD)
 
+**The password should have at least 8 bytes.**
+
 #### Testing:
 
 If you are developing one implementation make some tests with:
