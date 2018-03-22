@@ -8,6 +8,6 @@
    - NANOFY
       - [NANOFY <sub>Version 1</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/NANOFY)
    - 2FA
-      - 2FA
+      - [2FA](https://github.com/BrokenByDefault/Nanollet/wiki/2FA)
 ### Nano:
 
