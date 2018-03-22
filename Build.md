@@ -16,4 +16,4 @@ To compile the Nanollet:
 
 If you want to hide the console and make everything more compact, you should use the command instead:
 
-    go build -a -ldflags "-H=windowsgui -s -w"
+    go build -a -ldflags "-H=windowsgui -extldflags '-static' -s -w" 
