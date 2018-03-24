@@ -1,4 +1,4 @@
-The SEEDFY is very similar to one common SEED, which you probably have one noted in some place.  The SEEDFY, unlike the common SEED, doesn’t guarantees immediately access to your funds. It’s have one new secure goal, which if someone stole your SEEDFY him can’t access your funds without the correct password, choose by the user. The SEEDFY needs only 6 bytes more than common SEED, the space used is closely the same.
+The SEEDFY is very similar to one common SEED, which you probably have one noted in some place.  The SEEDFY, unlike the common SEED, doesn’t guarantees immediately access to your funds. It’s have one new secure goal, which if someone stole your SEEDFY him can’t access your funds without the correct password, choose by the user. The SEEDFY needs only 5 bytes more than common SEED, the space used is closely the same.
 
 At one high level description the SEEDFY can be considered as one SALT for the Argon2id, the KDF algorithm. Though, the SEEDFY also keeps the computation cost used in the KDF, like the how much memory used, the number of threads and so on.
 
