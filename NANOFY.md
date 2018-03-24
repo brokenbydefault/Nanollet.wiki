@@ -46,8 +46,8 @@ The SigBlock contains the hash of the file that is intended to be signed,
 | previous | *hash of previous block*|
 | balance | *currently balance* - 1 RAW|
 | destination | `Address( Blake2b(size = 32, message = file) )`|
-| work | `BigEndian(nonce)` that `nonce` meets `LitleEndian( Blake2b(size = 8, message = nonce || previous) ) > 18446743798831644672`
-| signature |  `Blake2b(32, previous || destination || balance)` |
+| work | `BigEndian(nonce)` that `nonce` meets `LitleEndian( Blake2b(size = 8, message = nonce \|\| previous) ) > 18446743798831644672`
+| signature |  `Blake2b(32, previous \|\| destination \|\| balance)` |
 
 This block have the `destination` using the hash of the file as public-key, the hash used is the Blake2b with 32 bytes. The `balance` ins't checked, you can send more than 1 RAW, however the *FlagBlock* has fixed ammount.
 
@@ -81,8 +81,8 @@ Once you have crafted the Public-Key, with the correct version, them you can enc
 | previous | *hash of **SigBlock***|
 | balance | *currently balance* - 1 RAW|
 | destination | *flag address based on version*
-| work | `BigEndian(nonce)` that `nonce` meets `LitleEndian( Blake2b(size = 8, message = nonce || previous) ) > 18446743798831644672`
-| signature |  `Blake2b(32, previous || destination || balance)` |
+| work | `BigEndian(nonce)` that `nonce` meets `LitleEndian( Blake2b(size = 8, message = nonce \|\| previous) ) > 18446743798831644672`
+| signature |  `Blake2b(32, previous \|\| destination \|\| balance)` |
 
 This block have the `destination` fixed of each version. The `balance`, in this case, need to be 1 RAW, the amount should be verified.
 
