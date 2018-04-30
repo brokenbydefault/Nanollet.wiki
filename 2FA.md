@@ -1,58 +1,37 @@
+Se tornou comum a utilização de autenticação em duas etapas, é um recurso muito útil para prevenir acessos indevidos e não-autorizados. A autenticação em duas etapas não é tão segura quanto a carteiras multi-assinadas, mas a Nano não suporta este tipo de operação, inviabilizando seu uso.
 
-> STATUS: Not implement yet
-> 
-> REASON: Need to create one mobile app to handle this protocol.
+Tudo descrito aqui não está limitado ao uso em smartphone, mas por conivência iremos considerar que o usuário utilizador do 2FA sempre está utilizando o smartphone como um fornecedor do Token, enquanto o computador é aquele que necessita do token.
 
-Today became very common to use two-factor authentication, that feature is useful and powerful to prevent unauthorized access. The 2FA is not secure as the multi-signature, which is already native available in most cryptocurrencies, but not in Nano.
+O smartphone deverá enviar um token para o computador, encriptado usando uma chave temporária, conhecido como ephemeral-key, ambos os dispositivos envolvidos vão gerar uma chave X25519 a cada uso. Esta chave será utilizada para encriptar um token e a assinatura do token, usando XChaCha20Poly1305. O resultado desta operação será transmitido usando um intermediário, online, para provê uma melhor experiencia de uso. 
 
-Everything described here can be applied not only using the smartphone, but for convince we will consider that the “2FA-SEED” will be always stored in the smartphone. In this way, the “computer” will be consider as who that receives the 2FA.
+Uma vez que o computador possui a posse do token ele deverá utilizar o token no espaço de `additional data` descrito no SEEDFY.
 
-The computer and the smartphone will transmit the key using one ephemeral-key, the computer will generate one random X25519 key each time that the user need to access. This key will be used to encrypt the key, using ChaCha20-Poly1305. The encrypted key can be transmitted online, it will give a better user experience.
-
-When the server have the encrypted key, they should decrypt and use that in the derivation of the password, exploring the `additional data`, which is the Leyed Hashing with the SEEFY.
-
-### Goals:
-
-- Having only the SEEDFY/PASSWORD don’t grant access to the funds.
-
-  The “2FA” need to ensure that only who holds all the information (SEEDFY, PASSWORD and 2FA) can access the funds. 
-No server or man-in-the-middle could have advantage to guess the 2FA
-
-- The “2FA” should be transmitted in a way that the server (or unauthorized listener) couldn’t guess the value of the 2FA
-
-  The server will exist one to be easy used. The attacker couldn’t be capable to replay-attack, by storing one message and use in some point in future, when him has access to the SEEDFY/PASSWORD. 
-
-- No secret-key can be permanent-storage at the computer.
-
-   The “2FA” should not store any secret-key on other device than the smartphone. If one unauthorized user gets access to the folder, this folder doesn’t have the 2FA. Modification of the binary itself still possible e out-site of the scope.
+Objetivos:
+- A posse do SEEDFY e da SENHA, usado no computador, não será suficiente para acessar os fundos.
+O uso do 2FA deve assegurar que alguém com posse do SEEDFY e da SENHA, utilizados no computador, consiga acessar os fundos do usuário.
+- Um servidor, ou qualquer outro intermediário na comunicação, não deve ser capaz de extrair o token, a partir da mensagem recebida.
+Um servidor desonesto, ou um agente malicioso que consiga monitorar todo o tráfego de rede, não deve ser capaz de recuperar o token.
+- Um servidor, ou qualquer outro intermediário na comunicação, não deve ser capaz de reutilizar a mensagem capturada.
+Um servidor desonesto, ou um agente malicioso que consiga monitorar todo o tráfego de rede, não deve ser capaz de reutilizar a mensagem obtida (o dado criptografado) novamente no momento futuro.
+- O computador não pode armazenar o token.
+O token não deve ser armazenado de maneira persistente no computador, apenas o próprio smartphone poderá armazena-lo, mesmo assim ele não armazenará em texto-claro.
 
 
-**Flaws and cons:**
+Descrição geral:
+O computador deve criar uma chave temporária, X25519, e mostrar um QR-Code com a chave pública. 
+O smartphone deve criar uma chave temporária e deve criar uma chave persistente do dispositivo, além disso deverá criar um SEEDFY. O usuário deverá ler o QR-CODE, então criará uma chave secreta, porém simétrica, combinados ambas as chaves temporárias. Essa chave simétrica será usada no XChaChaPoly1305. O token será construído baseado no SeedFY e na senha. A chave do dispositivo será utilizada para assinar o destinatário e o token, essa assinatura, junto com o token, estará encriptada. 
 
-The signature operation will occur in one single device, since the lack of multi-signatures by the Nano. If someone could do malicious changes in the software, the wallet on the computer, they could change the entire behavior and generate one valid signature. It can only be address with multi-sig, since in this case both devices should be compromised.
+Capsula:
+A “capsula” é o local que contém o token, chave-publica e assinatura, possuindo 128 bytes.
+- A chave pública do dispositivo, Ed25519.
+- O token, um valor permanente, derivado do SEEDFY com a SENHA.
+- A assinatura usando a chave do dispositivo, a assinatura contem o remetente, o destinatário, a chave pública e o token.
 
-**If you lose your 2FA is the same of losing your password, you can’t recover, except if you have the copy of “2FA-SEED”.**
+Envelope:
+O “envelope” é um conjunto de 208 bytes, que contém as seguintes informações:
+- A chave pública temporária do remetente, X25519.
+- A chave pública temporária do destinatário, X25519.
+- A capsula criptografada e autenticada, XChaCha20Poly1305.
 
-# 2FA-SEED:
-The 2FA-SEED is basically 32 bytes array, uniform random generated. This key need to be storage at the device, losing it will lose the access to the account. This will be used to create the 2FA and the Ed25519.
-
-# Transmission and agreement:
-The computer need to generate one temporary X25519 key, then send it (using QR Code) to the smartphone. The smartphone need to create one new random X25519 key, then create the shared-key, using the public-key of the computer ant private-key/public-key of the smartphone.
-
-    | A:X25519 | -----------> SHARED-KEY <------- | B:X25519 |
-This shared-key will be only known until the devices holds the ephemeral-key. The shared-key will be used to encrypt the 2FA-SEED. 
-
-    ENCTRYPTED-SEED = ENC(key = SHARED-KEY, nonce = HASH(A:X25519pk || B:X25519pk), message = 2FA)
-The mobile device will sign the Encrypted-Seed and concatenate with the current time, finally send to the compute. It’s safely transmits the data over the internet, the server can’t guess the real value, the replay-attack can’t be done since the X25519 keys have short-live, also the nonce will have the hash of both public-keys concatenated.
-
-# Derivation and verification:
-
-The computer needs to check the Ed25519 signature is valid. If it’s the first time that key is used, the computer should prompt the user if they want to trust in this key. After that any request that is not signed with this key is invalid.
-
-If the signature is valid, them you create the SALT of the KDF, [explained here](https://github.com/BrokenByDefault/Nanollet/wiki/SEEDFY).
-
-    SALT = Blake2b(size = 32, key = SEED, message = 2FA)
-
-When use this SALT in the Argon2, following the SEEDFY construction.  
-
-
+// TODO
+// Na lista de afazeres
