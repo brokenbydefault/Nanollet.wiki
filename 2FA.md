@@ -95,7 +95,10 @@ O XChaCha20Poly1305 utiliza como NONCE o resultado de `Blake2b(size = 24, messag
 2.	O computador verificará se o Poly1305 é válido, se não desiste aqui.
 3.	O computador abrirá o XChaCha20, assim decifrando a capsula.
 4.	O computador verificar a chave do dispositivo, se ele não for um dos autorizados a emitir um TOKEN ele deve parar aqui.
-5.	O computador irá verificar a assinatura se a assinatura dos dados condiz com a chave pública do dispositivo.
+5.	O computador irá verificar a assinatura se a assinatura dos dados condiz com a chave pública do dispositivo, se houver algum erro deverá encerrar por aqui.
 6.	O computador irá utilizar o TOKEN como um dos `additionaldata` presente no SEEDFY.
+7.      O computador irá adicionar a chave pública do dispositivo na lista local de dispositivos confiáveis.
+
+Por padrão é recomendo que apenas um único dispositivo seja confiável, aquele que primeiro enviar a mensagem, sendo assim um TOFU, um confiança no primeiro uso.
 
 
