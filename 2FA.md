@@ -13,7 +13,7 @@ Uma vez que o computador possui a posse do TOKEN ele deverá utilizar o TOKEN no
 ### Objetivos:
 - A posse do SEEDFY e da SENHA, usado no computador, não será suficiente para acessar os fundos.
 
-   O uso do 2FA deve assegurar que alguém com posse do SEEDFY e da SENHA, utilizados no computador, consiga acessar os fundos do usuário.
+   O uso do 2FA deve assegurar que alguém com posse do SEEDFY e da SENHA, utilizados no computador, não consiga acessar os fundos do usuário.
 
 - A posse do smartphone não deve permitir o acesso ao TOKEN.
 
