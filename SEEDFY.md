@@ -79,9 +79,9 @@ The cost parameter need to be extracted from the SEEDFY, it works as follows:
 	THREAD = SEEDFY[4]                // Third byte
 	SALT   = SEEDFY[5:37]             // 32 bytes from 5 to 37
 
-First, creates the Salt, the Salt is construct using the Blake2b Keyed Hash, with size of 32 bytes. The `adicional_data` should be nil if it user is not using any features like 2FA:
+First, creates the Salt, the Salt is construct using the Blake2b Keyed Hash, with size of 32 bytes. The `additionaldata` should be _nil_ if it user is not using any features like 2FA:
 
-    SALT = Blake2b(size = 32, key = SALT, message = adicional_data)
+    SALT = Blake2b(size = 32, key = SALT, message = additionaldata)
 
 After the computation of the salt, and the extraction of the parameters, we need to use this salt with the ArgonID, the `password` is an user-input value, which at least should have eight-byte size.
 
