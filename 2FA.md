@@ -47,7 +47,7 @@ O computador com a posse do TOKEN poderá usa-lo no `additionaldata` no SEEDFY, 
 
 ### Token:
 
-O TOKEN é um código gerado usando o SEEDFY e a SENHA, este código deve ter no mínimo 256 bits e deve ter no mínimo 250 bits de entropia. O TOKEN é, especificamente, o COINSEED usando `size = 32` e `identifier = BASE`, estes parâmetros estão definidos na página do SEEDFY.
+O TOKEN é um código gerado usando o SEEDFY e a SENHA, este código deve ter no mínimo 256 bits, devendo ter no mínimo 250 bits de segurança. O TOKEN é, especificamente, o COINSEED usando `size = 32` e `identifier = BASE`, estes parâmetros estão definidos na página do SEEDFY.
 Uma vez que possui o COINSEED poderá criar uma chave privada usando `index = 0`, ou qualquer outro índice.  Esta chave privada será o TOKEN.
 
 ### Capsula:
