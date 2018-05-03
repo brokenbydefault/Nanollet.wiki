@@ -99,6 +99,6 @@ O XChaCha20Poly1305 utiliza como NONCE o resultado de `Blake2b(size = 24, messag
 6.	O computador irá utilizar o TOKEN como um dos `additionaldata` presente no SEEDFY.
 7.	O computador irá adicionar a chave pública do dispositivo na lista local de dispositivos confiáveis.
 
-Por padrão é recomendo que apenas um único dispositivo seja confiável, aquele que primeiro enviar a mensagem, sendo assim um TOFU, um confiança no primeiro uso.
+Por padrão é recomendado que apenas um único dispositivo seja confiável, aquele que primeiro enviar a mensagem, sendo assim um TOFU, um confiança no primeiro uso.
 
 
