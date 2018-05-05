@@ -83,7 +83,7 @@ O XChaCha20Poly1305 utiliza como NONCE o resultado de `Blake2b(size = 24, messag
 1.	O computador deve criar uma chave temporária, que será descartada após o uso.
 2.	O computador deverá exibir um QR-CODE contendo a chave pública temporária.
 3.	O smartphone deverá criar o TOKEN, com o SEEDFY e a SENHA entrada pelo usuário, descrito anteriormente.
-4.	O smartphone irá criar uma chave temporária e criar uma chave acordada com a chave temporária do computador, usando X25519.
+4.	O smartphone irá criar uma chave temporária e criar uma chave acordada com a chave temporária do computador, usando X25519 e utilizará a chave a resultado do Blake2 desta chave.
 5.	O smartphone irá criar um envelope e envia-lo para o servidor.
 6.	O computador irá receber o envelope.
 
@@ -91,7 +91,7 @@ O XChaCha20Poly1305 utiliza como NONCE o resultado de `Blake2b(size = 24, messag
 
 > Para utilizar o TOKEN recebido teremos que fazer:
 1.	O computador deverá verificar se chave do destinatário coincide com sua chave temporária, se não for igual parará aqui.
-1.	O computador criar chave acordada, usando a chave do destinatário presente no envelope e sua própria chave temporária.
+1.	O computador criar chave acordada, usando a chave do destinatário presente no envelope e sua própria chave temporária, usando X25519 e então utilizar este valor como entrada no Blake2, o resultado do Blake2 é chave.
 2.	O computador verificará se o Poly1305 é válido, se não desiste aqui.
 3.	O computador abrirá o XChaCha20, assim decifrando a capsula.
 4.	O computador verificar a chave do dispositivo, se ele não for um dos autorizados a emitir um TOKEN ele deve parar aqui.
