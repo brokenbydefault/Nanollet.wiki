@@ -41,7 +41,7 @@ O TOTP/HTOP é completamente inseguro se um dos dispositivos forem comprometidos
 
 O computador deve criar uma chave temporária, X25519, e mostrar um QR-Code com a chave pública. 
 
-O smartphone deve criar uma chave temporária e deve criar uma chave persistente do dispositivo, além disso deverá criar um SEEDFY. O usuário deverá fazer o backup do SEEDFY. Ele será usado para a criação do TOKEN. Usando uma senha escolhida pelo usuário o SEEFY será derivado e criará o TOKEN. Então lendo o QR-CODE será lido a chave temporária do computador, então poderá efetuar um acordo de chaves, usando X25519. Essa chave simétrica será usada no XChaChaPoly1305, que irá cifrar o  TOKEN e a assinatura do TOKEN e a chave do destinatário, usando a chave do dispositivo.
+O smartphone deve criar uma chave temporária e deve criar uma chave persistente do dispositivo, além disso deverá criar um SEEDFY. O usuário deverá fazer o backup do SEEDFY. Ele será usado para a criação do TOKEN. Usando uma senha escolhida pelo usuário o SEEFY será derivado e criará o TOKEN. Então lendo o QR-CODE será lido a chave temporária do computador, então poderá efetuar um acordo de chaves, usando X25519. Essa chave será então inserida no Blake2b, de 256 bits, o resultado da computação da hash será usada como chave no XChaChaPoly1305, que irá cifrar o TOKEN e a assinatura do TOKEN e a chave do destinatário, usando a chave do dispositivo.
 
 O computador com a posse do TOKEN poderá usa-lo no `additionaldata` no SEEDFY, combinando-a junto a senha do usuário.
 
