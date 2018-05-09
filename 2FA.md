@@ -31,9 +31,9 @@ Uma vez que o computador possui a posse do TOKEN ele deverá utilizar o TOKEN no
 
 #### Limitações, contras e falhas:
 
-O Nanollet 2FA possui uma segurança minima equivalente ao TOTP/HTOP. É importante lembrar que, diferente do TOTP/HTOP, a Nanollet 2FA não possui chaves simétricas para validação de acesso, logo o computador desconhece o TOKEN e não armazena ele persistentemente. 
+O Nanollet 2FA possui uma segurança minima equivalente ao TOTP/HOTP. É importante lembrar que, diferente do TOTP/HOTP, a Nanollet 2FA não possui chaves simétricas para validação de acesso, logo o computador desconhece o TOKEN e não armazena ele persistentemente. 
 
-O TOTP/HTOP é completamente inseguro se um dos dispositivos forem comprometidos, supondo que um cliente use TOTP num website, se um deles for comprometido o atacante potencialmente terá acesso as chaves TOTP/HTOP. O Nanollet 2FA possui camadas de segurança para mitigar alguns desses ataques. Caso o smartphone seja acessado indevidamente o atacante terá que adivinhar a senha utilizada, o que poderá levar algum tempo, além disso o atacante não terá como saber se o TOKEN gerado é correto ou não, exceto se já tiver posse das informações do computador da vitima (o SEEDFY e SENHA usados no Nanollet).  Caso o computador esteja completamente comprometido o atacante poderá ter acesso ao TOKEN (bem como ao SEEDFY e SENHA), em comparação seria o mesmo de usar um TOTP/HTOP num website que foi invadido. 
+O TOTP/HOTP é completamente inseguro se um dos dispositivos forem comprometidos, supondo que um cliente use TOTP num website, se um deles for comprometido o atacante potencialmente terá acesso as chaves TOTP/HOTP. O Nanollet 2FA possui camadas de segurança para mitigar alguns desses ataques. Caso o smartphone seja acessado indevidamente o atacante terá que adivinhar a senha utilizada, o que poderá levar algum tempo, além disso o atacante não terá como saber se o TOKEN gerado é correto ou não, exceto se já tiver posse das informações do computador da vitima (o SEEDFY e SENHA usados no Nanollet).  Caso o computador esteja completamente comprometido o atacante poderá ter acesso ao TOKEN (bem como ao SEEDFY e SENHA), em comparação seria o mesmo de usar um TOTP/HOTP num website que foi invadido. 
 
 
 
