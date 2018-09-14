@@ -1,7 +1,6 @@
 ### Nanollet:
 - **Installation**
    - [Building](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
-   - [Key Pinning](https://github.com/BrokenByDefault/Nanollet/wiki/Key-Pinning)
 - **Features**
    - SEEDFY
       - [SEEDFY <sub>Version 0</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/SEEDFY)
