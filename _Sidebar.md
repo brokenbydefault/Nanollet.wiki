@@ -11,6 +11,8 @@
       - [NANOFY <sub>Version 1</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/NANOFY-over-State-Block)
    - 2FA
       - [2FA <sub>Version 0</sub> <sub>PT-BR</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/2FA)
+   - NANOALIAS
+      - [2FA <sub>Version 0</sub> <sub>PT-BR</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/NANOALIAS)
 ### Nano:
 
 
