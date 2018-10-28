@@ -100,4 +100,4 @@ _Remember to setup the envioment variable. If you have any issue installing it, 
 6. [Optional] Create a `.app` file using appify:
     > `go get github.com/machinebox/appify`
     > 
-    > `GOPATH=$(go env GOPATH); $GOPATH/bin/appify -name "Nanollet" -icon $GOPATH/src/github.com/brokenbydefault/Nanollet/icon.png $GOPATH/src/github.com/brokenbydefault/Nanollet/Nanollet`
+    > `GOPATH=$(go env GOPATH); $GOPATH/bin/appify -name "Nanollet" -icon $GOPATH/src/github.com/brokenbydefault/Nanollet/logo.png $GOPATH/src/github.com/brokenbydefault/Nanollet/Nanollet`
