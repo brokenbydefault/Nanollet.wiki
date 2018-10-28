@@ -27,12 +27,12 @@ Uma vez que a chave privada é conhecida é possível que outros usuários execu
 
 ## Descrição geral:
 
-O usuário criará um endereço usando o próprio nome desejado. Por exemplo, se o usuário desejar o apelido de “nanollet”, basicamente o usuário irá criar uma chave publica usando `Ed25519(key = “nanollet”)`.
-Então, ele irá enviar 1 RAW para esta chave, usando o endereço que quer receber o alias. A chave privada do alias será usada para criar o Open, este open possui um representante de (`xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`), para fácil identificação.
+O usuário criará um endereço usando o próprio nome desejado. Por exemplo, se o usuário desejar o apelido de “nanollet”, basicamente o usuário irá criar uma **chave publica** usando a **chave privada** de `Ed25519(key = 5BitASCII(“nanollet”))`.
+Então, ele irá enviar 1 RAW para esta chave, usando o endereço que quer receber o alias. A **chave privada** do alias será usada para criar o Open, este open possui um representante de (`xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`), para fácil identificação.
 
 Uma vez que o Open não pode ser realizado mais de uma vez ninguém poderá alterar este bloco, exceto se o consenso da rede concordar com a substituição. 
 
-Para enviar um pagamento basta realizar o  mesmo procedimento, criando a chave privada `Ed25519(key = “nanollet”)` e obtendo todos os blocos desta chave-publica, até localizar o Open. Uma vez que há um Open válido, deverá obter o bloco apontado no "Link" (que é o bloco que enviou o pagamento) e obter o "Account" deste bloco. Assim, o resultado será a chave pública da conta que enviou o pagamento, que foi aquele que registrou.
+Para enviar um pagamento basta realizar o  mesmo procedimento, criando a **chave privada** `Ed25519(key = 5BitASCII(“nanollet”))` e obtendo todos os blocos desta **chave publica**, até localizar o Open. Uma vez que há um Open válido, deverá obter o bloco apontado no "Link" (que é o bloco que enviou o pagamento) e obter o "Account" deste bloco. Assim, o resultado será a chave pública da conta que enviou o pagamento, que foi aquele que registrou.
 
 ## Registro:
 
@@ -55,7 +55,7 @@ Para enviar um pagamento basta realizar o  mesmo procedimento, criando a chave p
 1.	O usuário insere o apelido de quem deseja receber o pagamento.
     > Por exemplo: @nanollet.
 
-2.	A carteira codificará este apelido usando 5Bit-ASCII, descrito baixo em detalhes.
+2.	A carteira removerá o "@" e codificará este apelido usando 5Bit-ASCII, descrito baixo em detalhes.
     > A codificação em 5Bit-ASCII de “nanollet” é 0x892327BD17
 
 3.	A carteira utilizará o resultado do 5bit-ASCII como uma chave privada, preenchendo com null-byte e obterá a chave pública.
