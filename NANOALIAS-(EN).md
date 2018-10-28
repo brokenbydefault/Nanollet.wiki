@@ -1,13 +1,13 @@
 
-> **The translation is on going and pending for review!**
+> **The translation is ongoing and pending for review!**
 
-O NanoAlias offer a way to create one alias on-chain, it's removes relaing on third-parties. Using the NanoAlias theuser can send coins using **@nanollet**, rather than **xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc**.
+O NanoAlias offer a way to create one alias on-chain, it's removes trust on third-parties: relying on dPoS. Using the NanoAlias theuser can send coins using **@nanollet**, rather than **xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc**.
 
 ## Related:
 
 - [OpenCAP](https://github.com/opencap/protocol): This protocol is very similar to e-mail, the user can choose the "provider" (such as ogdolo.com) and create the alias using their service. 
 
-   > NanoAlias don't relies on third-party authorities, rather than the Blockchain, reliing only on dPoS. The OpenCAP is highly dependent on TLS, where the security is based on many Certificated Authorities, and depend on DNSSEC, which nobody uses in fact.
+   > NanoAlias don't relies on third-party authorities, rather than the Blockchain, relying only on dPoS. The OpenCAP is highly dependent on TLS, where the security is based on many Certificated Authorities, and depend on DNSSEC, which nobody uses in fact.
 
 - [Nanode Alias](https://www.reddit.com/r/nanocurrency/comments/7wwb46/introducing_nanode_alias_a_personal_name_for_your/): This service was provided by Nanode and developed by Nanode. 
     > O NanoAlias isn't centralized, only need the dPoS from Nano. The Nanode Alias don't provide any way to audit or track the alias for any change. The Nanode alias can be replaced arbitrary from Nanode, and it's a paid service.
@@ -17,7 +17,7 @@ O NanoAlias offer a way to create one alias on-chain, it's removes relaing on th
 
 - **The alias must be unique:**
 
-  The same alias can't be assign to multiples address at same time. The alias must be unique in all blockchain and must pointer to a single address.
+  The same alias can't be assigning to multiples address at same time. The alias must be unique in all blockchain and must pointer to a single address.
 
 - **The alias can't be changed or updated:**
 
@@ -25,37 +25,37 @@ O NanoAlias offer a way to create one alias on-chain, it's removes relaing on th
 
 ## Limitations, cons and flaws:
 
-This system relies only on the concensus from the dPoS. It doesn't provides a cryptographic proof of the owner, because the secret key is known publiicly. It's possible that others users tries to change the alias, the dPoS must decides which version of the Open must remain on the network, a similar behavior of a fork solution.
+This system relies only on the consensus from the dPoS. It doesn't provide a cryptographic proof of the owner, because the secret key is known publicly. It's possible that other users try to change the alias, the dPoS must decides which version of the Open must remain on the network, a similar behavior of a fork solution.
 
-Because the secret-key is known, others users can makea spam on the alias, it will make a littlebit harder to find the Open-Block. For Light-Node, is not possible consider the biggest signature-valid chain as the valid one.
+Because the secret-key is known, other users can make a spam on the alias, it will make a little bit harder to find the Open-Block. For Light-Node, is not possible consider the biggest signature-valid chain as the valid one.
 
 ## Overview:
 
-The user creates a address using the alias name. For instance, if the want the "nanollet" alias, the user will create the **public key** using the **secret key** as `Ed25519(key = 5BitASCII(“nanollet”))`.
+The user creates an address using the alias name. For instance, if they want the "nanollet" alias, the user will create the **public key** using the **secret key** as `Ed25519(key = 5BitASCII(“nanollet”))`.
 
 After, the user must send 1 RAW to this public key, the user must send the payment using the address that him want to be named. The **secret key** of the alias, created before, will be used to signs a Open-Block, this block must have a representative of `xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`, for easier recognition.
 
-The Open-Block can't be replaced or have more than one Open-Block for account, except if the network concensus agree if that change.
+The Open-Block can't be replaced or have more than one Open-Block for account, except if the network consensus agree if that change.
 
 If the use want to make a payment for a alias him do the same steps. First, creates the alias **secret key** using  `Ed25519(key = 5BitASCII(“nanollet”))` and getting all the blocks for that **public key**, until found the Open.  Once have a valid Open-Block the wallet should get the block in the "Link" field (which is the block that sent the payment), then get the "Account" field of that block. So, the result will be the public key of the account that sent the payment for the creation of the alias.
 
-## Registro:
+## Register:
 
 1.	The user chooses the alias, that can only be composed by the following charactere: `.`, `_`, `-` e `a-z` and can't be registered before.
-    > For instance the user choose: “nanollet”.
+    > For instance, the user chooses: “nanollet”.
 
 2.	The wallet will encode the alias using the 5Bit-ASCII, described below.
-    > The enconding of “nanollet” is `0x892327BD17`
+    > The encoding of “nanollet” is `0x892327BD17`
 3.	The wallet uses this result to create secret key, padding if null-byte until reach 32 bytes.
     > Secret key of “nanollet” is `0x892327BD17000000000000000000000000000000000000000000000000000000` and the public key is `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
-4.	The user must send a payment of 1 RAW to the respective public key, using the address that will be named with hte alias.
+4.	The user must send a payment of 1 RAW to the respective public key, using the address that will be named with the alias.
     > The `xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc` sends a 1 RAW to `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
 5.	The secret key of the alias is used to create a Open-Block.
-    >  The alias creates a Open-Block using that rencently payment as a "Link". This block must have a representative of `xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`.
+    >  The alias creates an Open-Block using that recently payment as a "Link". This block must have a representative of `xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`.
 6.	O alias is registered!
     > It's recommended that the alias refunds the 1 RAW to the user.
 
-## Pesquisa:
+## Search:
 
 1.	The user ender the alias that which send the payment.
     > For instance: @nanollet.
@@ -66,7 +66,7 @@ If the use want to make a payment for a alias him do the same steps. First, crea
 3.	The wallet uses this result to create secret key, padding if null-byte until reach 32 bytes.
     > The Secret Key of “nanollet” is `0x892327BD17000000000000000000000000000000000000000000000000000000` and the Public Key is `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
 
-4.	The wallet get all blocks using the public key, until find the valid Open-Block.
+4.	The wallet gets all blocks using the public key, until find the valid Open-Block.
     > Must get all the blocks and find the Open-Block, requesting votes for confirmation, if needed. In this case the block is [`0xED2E820762019C8AFFBBD6FD37B906A406E6DFCEF5DF30563B647AA876E3AE5E`](https://www.nanode.co/block/ED2E820762019C8AFFBBD6FD37B906A406E6DFCEF5DF30563B647AA876E3AE5E).
 5.	The wallet gets the block using the hash in the "Link" field of the Open-Block.
     > The wallet gets the blocks pointed in the "Link" field. In this case is [`0xA530B7382BCBA83131163B5FA3F99E30CEECD4F2094CA1AE7A3B9B3620DF76D4`](https://www.nanode.co/block/A530B7382BCBA83131163B5FA3F99E30CEECD4F2094CA1AE7A3B9B3620DF76D4).
