@@ -1,19 +1,103 @@
+**Nanolles is currently tested on Windows 10, Fedora 27 e MacOS High Sierra.**
+
+***
+
+# Windows/Windows 10:
+
+### Requirement:
+
 Before following this guide, make sure that you have installed the basic stuff:
--	Golang
--	Git
--	Mingw-w64
 
-To get the Nanollet:
-1.	`go get -x github.com/BrokenByDefault/Nanollet`
+-	[Golang](https://golang.org/dl/)
+-	[Git](https://git-scm.com/downloads)
+-	[GCC (Mingw-w64)](https://mingw-w64.org/doku.php)
 
-To install the Sciter:
-1.	Download the [Sciter](https://sciter.com/download/)
-2.	Copy the `bin\64\sciter.dll` into the Nanollet directory
+_Remember to setup the envioment variable. If you have any issue installing it, open a issue._
 
-To compile the Nanollet:
-1.	`go generate`
-2.	`go build`
+***
 
-If you want to hide the console and make everything more compact, you should use the command instead:
+### Build:
 
-    go build -a -ldflags "-H=windowsgui -extldflags '-static' -s -w" 
+1. Get the Nanollet source-code:
+    >  `go get -x -u github.com/brokenbydefault/Nanollet`
+
+2. Go to the source-code directory:
+    > `cd /d %GOPATH%\src\github.com\brokenbydefault\Nanollet`
+
+3. Get generator dependencies, if any:
+    > `go get -d ./GUI/Generator`
+   
+4. Run the generator to create static files:
+    > `go generate`
+
+5. Compile the code:
+
+    > `go build -ldflags "-H=windowsgui -extldflags '-static' -s -w"`
+
+
+# Linux/Fedora 27:
+
+### Requirement:
+
+Before following this guide, make sure that you have installed the basic stuff:
+
+-	[Golang](https://golang.org/dl/)
+-	[Git](#)
+-	[GCC](#)
+
+_Remember to setup the envioment variable. If you have any issue installing it, open a issue._
+
+***
+
+### Build:
+
+1. Get the Nanollet source-code:
+    >  `go get -x -u github.com/brokenbydefault/Nanollet`
+
+2. Go to the source-code directory:
+    > `cd $GOPATH/src/github.com/brokenbydefault/Nanollet`
+
+3. Get generator dependencies, if any:
+    > `go get -d ./GUI/Generator`
+   
+4. Run the generator to create static files:
+    > `go generate`
+
+5. Compile the code:
+    > `go build -ldflags "-s -w"`
+
+# Darwin/MacOS High Sierra:
+
+### Requirement:
+
+Before following this guide, make sure that you have installed the basic stuff:
+
+-	[Golang](https://golang.org/dl/)
+-	[Git (Command Line Developer Tools/Xcode)](http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/)
+-	[CLang (Command Line Developer Tools/Xcode)](http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/)
+
+_Remember to setup the envioment variable. If you have any issue installing it, open a issue._
+
+***
+
+### Build:
+
+1. Get the Nanollet source-code:
+    >  `go get -x -u github.com/brokenbydefault/Nanollet`
+
+2. Go to the source-code directory:
+    > `GOPATH=$(go env GOPATH); cd $GOPATH/src/github.com/brokenbydefault/Nanollet`
+
+3. Get generator dependencies, if any:
+    > `go get -d ./GUI/Generator`
+   
+4. Run the generator to create static files:
+    > `go generate`
+
+5. Compile the code:
+    > `go build -ldflags "-s -w"`
+
+6. [Optional] Create a `.app` file using appify:
+    > `go get github.com/machinebox/appify`
+    > 
+    > `GOPATH=$(go env GOPATH); $GOPATH/bin/appify -name "Nanollet" -icon $GOPATH/src/github.com/brokenbydefault/Nanollet/icon.png $GOPATH/src/github.com/brokenbydefault/Nanollet/Nanollet`
