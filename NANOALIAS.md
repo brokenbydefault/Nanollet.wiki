@@ -40,11 +40,11 @@ Para enviar um pagamento basta realizar o  mesmo procedimento, criando a chave p
     > Como exemplo poderá escolher o “nanollet”.
 
 2.	A carteira codificará este apelido usando 5Bit-ASCII, descrito baixo em detalhes.
-    > A codificação em 5Bit-ASCII de “nanollet” é 0x892327BD17
+    > A codificação em 5Bit-ASCII de “nanollet” é `0x892327BD17`
 3.	A carteira utilizará o resultado do 5bit-ASCII como uma chave privada, preenchendo com null-byte.
-    > Chave Secreta da “nanollet” é 0x892327BD17000000000000000000000000000000000000000000000000000000 e a Chave Pública é 0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3.
+    > Chave Secreta da “nanollet” é `0x892327BD17000000000000000000000000000000000000000000000000000000` e a Chave Pública é `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
 4.	O usuário deverá enviar um pagamento de 1 RAW para a respectiva chave pública, usando o endereço que receberá o alias.
-    > O xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc envia 1 RAW para 0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3.
+    > O xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc envia 1 RAW para `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
 5.	A chave privada do alias é usada para criar o bloco Open.
     > O alias cria um bloco Open usando o pagamento que acabou de receber, este bloco open possui um representante de (`xrb_3this7is7an7a1ias33333333333333333333333333333333333x9bet1jy`).
 6.	O alias está registrado!
@@ -59,14 +59,14 @@ Para enviar um pagamento basta realizar o  mesmo procedimento, criando a chave p
     > A codificação em 5Bit-ASCII de “nanollet” é 0x892327BD17
 
 3.	A carteira utilizará o resultado do 5bit-ASCII como uma chave privada, preenchendo com null-byte e obterá a chave pública.
-    > Chave Secreta da “nanollet” é 0x892327BD17000000000000000000000000000000000000000000000000000000 e a Chave Pública é 0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3.
+    > Chave Secreta da “nanollet” é `0x892327BD17000000000000000000000000000000000000000000000000000000` e a Chave Pública é `0xC839673F7CBBDE7118A18E6860D6CAEA877B90D3A9C6963AF3992168855F35F3`.
 
 4.	A carteira buscará por todos os blocos emitidos pela chave-publica até identificar um Open válido.
-    > Deve obter todos os blocos e localizar o bloco Open, requisitando votos para confirmação se necessário. Neste caso o bloco é .
+    > Deve obter todos os blocos e localizar o bloco Open, requisitando votos para confirmação se necessário. Neste caso o bloco é [`0xED2E820762019C8AFFBBD6FD37B906A406E6DFCEF5DF30563B647AA876E3AE5E`](https://www.nanode.co/block/ED2E820762019C8AFFBBD6FD37B906A406E6DFCEF5DF30563B647AA876E3AE5E).
 5.	A carteira irá obter o bloco usando a hash do “Link” contido no Open.
-    > Deve obter o bloco apontado no “Link” do Open. Neste caso é .
+    > Deve obter o bloco apontado no “Link” do Open. Neste caso é [`0xA530B7382BCBA83131163B5FA3F99E30CEECD4F2094CA1AE7A3B9B3620DF76D4`](https://www.nanode.co/block/A530B7382BCBA83131163B5FA3F99E30CEECD4F2094CA1AE7A3B9B3620DF76D4).
 6.	Pronto, temos endereço do alias contido no “Account” deste bloco.
-    > O bloco obtido no passo 5 possuirá o “Account” é que a conta de quem enviou o pagamento ao Alias e que é o titular. Neste caso é xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc.
+    > O bloco obtido no passo 5 possuirá o “Account” é que a conta de quem enviou o pagamento ao Alias e que é o titular. Neste caso é `xrb_3tz9pdfskx934ce36cf6h17uspp4hzsamr5hk7u1wd6em1gfsnb618hfsafc`.
 
 
 ***
