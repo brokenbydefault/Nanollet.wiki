@@ -1,8 +1,8 @@
 ### Nanollet:
 - **Build**
    - [Windows](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
-   - [Darwin](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
    - [Linux](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
+   - [Darwin](https://github.com/BrokenByDefault/Nanollet/wiki/Build)
 - **Features**
    - SEEDFY
       - [SEEDFY <sub>Version 0</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/SEEDFY)
