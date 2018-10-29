@@ -13,7 +13,7 @@
       - [2FA <sub>Version 0</sub> <sub>PT-BR</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/2FA)
    - NANOALIAS
       - [ALIAS <sub>Version 0</sub> <sub>PT-BR</sub>](https://github.com/BrokenByDefault/Nanollet/wiki/NANOALIAS)
-      - [ALIAS <sub>Version 0</sub>](https://github.com/brokenbydefault/Nanollet/wiki/NANOALIAS-(EN))
+      - [ALIAS <sub>Version 0</sub>](https://github.com/brokenbydefault/Nanollet/wiki/NANOALIAS---EN)
 
 ### Nano:
 
