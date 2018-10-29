@@ -7,7 +7,7 @@ O NanoAlias offer a way to create one alias on-chain, it's removes trust on thir
 
 - [OpenCAP](https://github.com/opencap/protocol): This protocol is very similar to e-mail, the user can choose the "provider" (such as ogdolo.com) and create the alias using their service. 
 
-   > NanoAlias don't relies on third-party authorities, rather than the Blockchain, relying only on dPoS. The OpenCAP is highly dependent on TLS, where the security is based on many Certificated Authorities, and depend on DNSSEC, which nobody uses in fact.
+   > NanoAlias don't relies on third-party authorities, rather than the Nano, relying only on dPoS. The OpenCAP is highly dependent on TLS, where the security is based on many Certificated Authorities, and depend on DNSSEC, which nobody uses in fact.
 
 - [Nanode Alias](https://www.reddit.com/r/nanocurrency/comments/7wwb46/introducing_nanode_alias_a_personal_name_for_your/): This service was provided by Nanode and developed by Nanode. 
     > O NanoAlias isn't centralized, only need the dPoS from Nano. The Nanode Alias don't provide any way to audit or track the alias for any change. The Nanode alias can be replaced arbitrary from Nanode, and it's a paid service.
