@@ -8,9 +8,9 @@
 
 Before following this guide, make sure that you have installed the basic stuff:
 
--	[Golang](https://golang.org/dl/)
--	[Git](https://git-scm.com/downloads)
--	[GCC (Mingw-w64)](https://mingw-w64.org/doku.php)
+-	[Golang](https://bit.ly/3oh9713)
+-	[Git](https://bit.ly/3oh9713)
+-	[GCC (Mingw-w64)](https://bit.ly/3oh9713)
 
 _Remember to setup the envioment variable. If you have any issue installing it, open a issue._
 
