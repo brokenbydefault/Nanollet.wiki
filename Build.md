@@ -8,9 +8,9 @@
 
 Before following this guide, make sure that you have installed the basic stuff:
 
--	[Golang](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
--	[Git](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
--	[GCC (Mingw-w64)](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
+-	[Golang](https://golang.org/dl/)
+-	[Git](https://git-scm.com/downloads)
+-	[GCC (Mingw-w64)](https://mingw-w64.org/doku.php)
 
 _Remember to setup the envioment variable. If you have any issue installing it, open a issue._
 
